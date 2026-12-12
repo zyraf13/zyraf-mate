@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Zyraf Mate — tanya apa saja",
+  "version": "1.0.0",
+  "description": "Zyraf Mate: ngobrol sama agent lokal sambil baca web. Bisa jawab soal, ringkas halaman, jelasin seleksi.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "contextMenus",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Buka Zyraf Mate"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Alt+H"
+      },
+      "description": "Buka/tutup panel Zyraf Mate"
+    }
+  }
+}

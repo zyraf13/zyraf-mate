@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+*.mp4
+*.mov
+*.webm
+.env
+.env.*
+*.log
+backup_ui_lama/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,22 @@
+{
+  "name": "zyraf-mate-promo-video",
+  "version": "1.0.0",
+  "description": "9:16 Kinetic Dark-UI Promo Video for Zyraf Mate Chrome Extension",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "render": "remotion render ZyrafMatePromo out/zyraf-mate-promo.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.280",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.280"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.7.2"
+  }
+}

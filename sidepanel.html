@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zyraf Mate — Asisten AI Chrome</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="zyrafTopGrad" x1="6" y1="12" x2="58" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="55%" stop-color="#60a5fa" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+            </defs>
+            <!-- Left Wing -->
+            <path d="M20 24C13 21 8 17 6 13C7 19 10 23 16 26C11 26 8 28 7 31C11 31 15 30 18 28" stroke="url(#zyrafTopGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Right Wing -->
+            <path d="M44 24C51 21 56 17 58 13C57 19 54 23 48 26C53 26 56 28 57 31C53 31 49 30 46 28" stroke="url(#zyrafTopGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Z Monogram -->
+            <path d="M23 20H41L23 44H41" stroke="url(#zyrafTopGrad)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <div class="brand-title">Zyraf Mate <span class="brand-sub">— tanya apa saja</span></div>
+          <div class="status-inline" id="headerStatus">
+            <span class="status-dot connected" id="headerStatusDot"></span>
+            <span id="headerStatusText">Connected</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnPopout" title="Buka di jendela baru" aria-label="Buka di jendela baru">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnTopSettings" title="Pengaturan API Key" aria-label="Pengaturan API Key">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnClosePanel" title="Tutup panel" aria-label="Tutup panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MODE & ACTION BAR -->
+    <nav class="mode-bar" aria-label="Mode konteks">
+      <button class="mode-pill active" data-mode="zyraf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+        </svg>
+        <span>ZYRAF</span>
+      </button>
+
+      <button class="mode-pill" data-mode="halaman" id="btnModeHalaman">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        </svg>
+        <span>Halaman</span>
+      </button>
+
+      <button class="mode-pill" data-mode="seleksi" id="btnModeSeleksi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M21 19a2 2 0 0 1-2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h1"/><path d="M14 3h1"/><path d="M14 21h1"/><path d="M3 9v1"/><path d="M21 9v1"/><path d="M3 14v1"/><path d="M21 14v1"/>
+        </svg>
+        <span>Seleksi</span>
+      </button>
+
+      <button class="mode-pill" data-mode="ss" id="btnModeSS">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span>SS</span>
+      </button>
+
+      <button class="mode-pill" id="btnNewChat" title="Percakapan baru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>Baru</span>
+      </button>
+    </nav>
+
+    <!-- MAIN CHAT / WELCOME AREA -->
+    <main class="chat-viewport" id="chatViewport">
+      <!-- EMPTY STATE / WELCOME SCREEN -->
+      <section class="welcome-screen" id="welcomeScreen">
+        <div class="hero-emblem">
+          <svg viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="zyrafHeroGrad" x1="6" y1="12" x2="58" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="50%" stop-color="#60a5fa" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+            </defs>
+            <!-- Left Wing -->
+            <path d="M20 24C13 21 8 17 6 13C7 19 10 23 16 26C11 26 8 28 7 31C11 31 15 30 18 28" stroke="url(#zyrafHeroGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Right Wing -->
+            <path d="M44 24C51 21 56 17 58 13C57 19 54 23 48 26C53 26 56 28 57 31C53 31 49 30 46 28" stroke="url(#zyrafHeroGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Z Monogram -->
+            <path d="M23 20H41L23 44H41" stroke="url(#zyrafHeroGrad)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Bottom Accent -->
+            <path d="M28 49L32 52L36 49" stroke="url(#zyrafHeroGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h1 class="welcome-title">Halo! Mau tanya apa saja hari ini? 👋✨</h1>
+        <p class="welcome-subtitle">Zyraf Mate — asisten AI browsing cerdas di Chrome</p>
+
+        <div class="starter-grid">
+          <button class="starter-card" data-action="ringkas-halaman">
+            <div class="starter-header">
+              <span class="starter-emoji">📝</span>
+              <span class="starter-name">Ringkas Halaman</span>
+            </div>
+            <p class="starter-desc">Rangkum artikel atau web ini</p>
+          </button>
+
+          <button class="starter-card" data-action="jelaskan-seleksi">
+            <div class="starter-header">
+              <span class="starter-emoji">🔍</span>
+              <span class="starter-name">Jelaskan Seleksi</span>
+            </div>
+            <p class="starter-desc">Bedah teks yang kamu pilih</p>
+          </button>
+
+          <button class="starter-card" data-action="analisis-ss">
+            <div class="starter-header">
+              <span class="starter-emoji">📸</span>
+              <span class="starter-name">Analisis Tangkapan Layar</span>
+            </div>
+            <p class="starter-desc">Tanya dari gambar / SS</p>
+          </button>
+
+          <button class="starter-card" data-action="jawab-bahas">
+            <div class="starter-header">
+              <span class="starter-emoji">💡</span>
+              <span class="starter-name">Jawab &amp; Bahas</span>
+            </div>
+            <p class="starter-desc">Pecahkan soal &amp; terjemahkan</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- MESSAGES CONTAINER -->
+      <section class="messages-list hidden" id="messagesList" aria-live="polite"></section>
+    </main>
+
+    <!-- COMPOSER & DOCK -->
+    <footer class="composer-dock">
+      <!-- ATTACHMENT PREVIEW CARD (Otomatis tersembunyi saat kosong) -->
+      <div class="attachment-card hidden" id="attachmentCard">
+        <img id="attachmentThumb" src="" alt="Pratinjau lampiran" />
+        <div class="attachment-meta">
+          <div class="attachment-name" id="attachmentName">Lampiran: screenshot.png</div>
+          <div class="attachment-size" id="attachmentSize">0 KB</div>
+        </div>
+        <button class="attachment-remove" id="btnRemoveAttachment" title="Hapus lampiran" aria-label="Hapus lampiran">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- QUICK PROMPT CHIPS -->
+      <div class="quick-chips" role="group" aria-label="Perintah cepat">
+        <button class="chip-btn" data-prompt="Ringkas konten ini secara jelas dan padat:">⚡ Ringkas</button>
+        <button class="chip-btn" data-prompt="Jelaskan maksud bagian ini dengan bahasa sederhana:">🔍 Jelaskan</button>
+        <button class="chip-btn" data-prompt="Jawab HANYA soal yang sedang tampil di konteks halaman ini — abaikan soal dari pesan sebelumnya. Baca soal dan SEMUA opsi (A/B/C/D) sampai selesai. Untuk tiap soal: bandingkan tiap opsi satu-satu, buang yang jelas salah, pilih yang paling tepat. Tulis nomor + jawaban + alasan 1 baris. Kalau dua opsi sama kuat, bilang ragu dan sebut keduanya.">📝 Jawab soal</button>
+        <button class="chip-btn" data-prompt="Bahas secara mendalam poin-poin penting dari ini:">💬 Bahas</button>
+        <button class="chip-btn" data-prompt="Terjemahkan ke Bahasa Indonesia yang natural:">🌐 Terjemahkan</button>
+      </div>
+
+      <!-- INPUT BOX -->
+      <div class="input-box">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <button class="attach-btn" id="btnAttach" title="Lampirkan gambar" aria-label="Lampirkan gambar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+          </svg>
+        </button>
+
+        <textarea
+          id="promptInput"
+          rows="1"
+          placeholder="Tanya apa saja..."
+        ></textarea>
+
+        <button class="send-btn" id="btnSend">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          <span>Kirim</span>
+        </button>
+      </div>
+
+      <!-- BOTTOM STATUS BAR -->
+      <div class="footer-bar">
+        <div class="connection-pill" id="footerStatus">
+          <span class="status-dot connected" id="footerStatusDot"></span>
+          <span id="footerStatusText">Tersambung</span>
+        </div>
+
+        <button class="api-key-btn" id="btnOpenApiModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          <span>Set API Key</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL API KEY -->
+  <div class="modal-backdrop hidden" id="apiModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Konfigurasi API Key</h2>
+        <button class="icon-btn" id="btnCloseModal" aria-label="Tutup">✕</button>
+      </div>
+      <p class="modal-desc">Masukkan API Key LLM kamu untuk menghubungkan Zyraf Mate.</p>
+      <input type="password" id="apiKeyInput" class="modal-input" placeholder="hs-..." autocomplete="off" />
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btnCancelModal">Batal</button>
+        <button class="btn-primary" id="btnSaveApiKey">Simpan Key</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
